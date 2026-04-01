@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Shop Launchpad for Creators | Reach Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0f0f0f;
+      --white: #ffffff;
+      --off-white: #f5f4f0;
+      --gray-light: #e8e6e0;
+      --gray-mid: #9a9690;
+      --accent: #fe2c55;
+      --accent-dark: #c41f40;
+      --tiktok-blue: #25f4ee;
+      --card-bg: #1a1a1a;
+      --card-border: #2e2e2e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(15,15,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      justify-content: flex-end;
+      padding-left: 20px;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-mid);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.06);
+    }
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(254,44,85,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(37,244,238,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(254,44,85,0.12);
+      border: 1px solid rgba(254,44,85,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+    .hero-logo {
+      margin-bottom: 40px;
+    }
+    .hero-logo img {
+      height: 52px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--gray-mid);
+      max-width: 540px;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+    .hero-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 64px;
+      max-width: 900px;
+    }
+    .step-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-chip .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    /* ===== SECTION WRAPPER ===== */
+    .section {
+      padding: 100px 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .section-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.05);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .section p {
+      color: rgba(255,255,255,0.7);
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--card-border);
+      margin: 0;
+    }
+    /* ===== VIDEO BUTTON ===== */
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 22px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 14px;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .video-link:hover {
+      background: rgba(254,44,85,0.1);
+      border-color: rgba(254,44,85,0.4);
+      transform: translateY(-2px);
+    }
+    .video-link .tiktok-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .video-link .link-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .video-link .link-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .video-link .link-sub {
+      font-size: 11px;
+      color: var(--gray-mid);
+    }
+    .video-coming-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed var(--card-border);
+      border-radius: 10px;
+      padding: 14px 22px;
+      color: var(--gray-mid);
+      font-size: 13px;
+    }
+    .video-coming-soon .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gray-mid);
+      opacity: 0.4;
+    }
+    /* ===== GRID CARDS ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .card.good { border-left: 3px solid #22c55e; }
+    .card.bad { border-left: 3px solid var(--accent); }
+    .card.warning { border-left: 3px solid #f59e0b; }
+    /* ===== FOLLOWER PILLS ===== */
+    .follower-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .follower-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .follower-card .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .follower-card.pilot .badge { background: rgba(254,44,85,0.15); color: var(--accent); }
+    .follower-card.full .badge { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .follower-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .follower-card p { font-size: 13px; color: rgba(255,255,255,0.55); margin: 0; }
+    /* ===== STEPS LIST ===== */
+    .steps-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      width: 28px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .step-content h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step-content p { font-size: 14px; color: rgba(255,255,255,0.6); margin: 0; }
+    /* ===== SOURCE CALLOUT ===== */
+    .source-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(37,244,238,0.05);
+      border: 1px solid rgba(37,244,238,0.2);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+    }
+    .source-callout:hover { background: rgba(37,244,238,0.08); }
+    .source-callout .source-icon { font-size: 24px; flex-shrink: 0; }
+    .source-callout .source-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tiktok-blue);
+      margin-bottom: 2px;
+    }
+    .source-callout .source-text span { font-size: 12px; color: rgba(255,255,255,0.5); }
+    /* ===== STAT HIGHLIGHT ===== */
+    .stat-highlight {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 28px 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .stat-highlight .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .stat-highlight .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+    .stat-highlight .stat-label strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    /* ===== VIOLATIONS LIST ===== */
+    .violations-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .violation-item {
+      display: flex;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      align-items: flex-start;
+    }
+    .violation-item .v-icon { font-size: 22px; flex-shrink: 0; padding-top: 2px; }
+    .violation-item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .violation-item p { font-size: 13px; color: rgba(255,255,255,0.55); margin: 0; }
+    /* ===== SECTION CATEGORY LABEL ===== */
+    .category-banner {
+      background: rgba(254,44,85,0.08);
+      border-top: 1px solid rgba(254,44,85,0.2);
+      border-bottom: 1px solid rgba(254,44,85,0.2);
+      padding: 20px 24px;
+      text-align: center;
+    }
+    .category-banner span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--card-border);
+      padding: 64px 24px 40px;
+      text-align: center;
+    }
+    footer img {
+      height: 40px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+    footer p {
+      font-size: 13px;
+      color: var(--gray-mid);
+      max-width: 480px;
+      margin: 0 auto 12px;
+      line-height: 1.6;
+    }
+    footer a {
+      color: var(--tiktok-blue);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-disclaimer {
+      margin-top: 32px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+    }
+    /* ===== GMV MAX ANIMATION ===== */
+    .gmv-anim-wrap {
+      margin: 32px 0;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px 24px 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gmv-anim-wrap::before {
+      content: '';
+      position: absolute;
+      top: -70px; right: -70px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254,44,85,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .gmv-anim-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--tiktok-blue);
+      margin-bottom: 22px;
+    }
+    .gmv-flow {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2px;
+    }
+    .gmv-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .gmv-step.gmv-visible {
+      animation: gmvIn 0.45s ease forwards;
+    }
+    @keyframes gmvIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .gmv-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--card-border);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+      position: relative;
+    }
+    .gmv-step.gmv-active .gmv-icon-box {
+      border-color: rgba(254,44,85,0.65);
+      background: rgba(254,44,85,0.1);
+      box-shadow: 0 0 22px rgba(254,44,85,0.28);
+    }
+    .gmv-step.gmv-active .gmv-icon-box::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 19px;
+      border: 1px solid rgba(254,44,85,0.4);
+      animation: gmvRing 1.8s ease-out infinite;
+    }
+    @keyframes gmvRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .gmv-step-lbl {
+      font-size: 10px;
+      line-height: 1.35;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      max-width: 72px;
+      transition: color 0.3s;
+    }
+    .gmv-step.gmv-active .gmv-step-lbl {
+      color: rgba(255,255,255,0.88);
+    }
+    .gmv-connector {
+      flex-shrink: 0;
+      width: 28px;
+      display: flex;
+      align-items: center;
+      padding-bottom: 30px;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .gmv-connector.gmv-vis { opacity: 1; }
+    .gmv-connector svg { width: 100%; overflow: visible; }
+    /* ===== SAMPLES JOURNEY ANIMATION ===== */
+    .sample-journey {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .sj-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      opacity: 0;
+      transform: translateY(14px);
+      position: relative;
+      overflow: hidden;
+    }
+    .sj-card.sj-visible {
+      animation: sjIn 0.4s ease forwards;
+    }
+    @keyframes sjIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sj-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--tiktok-blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.55s ease 0.1s;
+    }
+    .sj-card.sj-visible::after {
+      transform: scaleX(1);
+    }
+    .sj-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sj-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .sj-card h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .sj-card p {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.42);
+      margin: 0;
+      line-height: 1.45;
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .follower-cards { grid-template-columns: 1fr; }
+      .section { padding: 72px 20px; }
+      .stat-highlight { flex-direction: column; gap: 8px; }
+      .sample-journey { grid-template-columns: repeat(2, 1fr); }
+      .gmv-flow { flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .gmv-connector { display: none; }
+      .gmv-step { flex: 0 0 calc(33% - 8px); }
+    }
+  </style>
+</head>
+<body id="top">
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">
+    <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTE0LDIgSDY2IFE3OCwyIDc4LDE0IFY1NCBRNzgsNjYgNjYsNjYgSDI2IEwxMCw3OCBMMTYsNjYgSDE0IFEyLDY2IDIsNTQgVjE0IFEyLDIgMTQsMiBaIiBmaWxsPSIjMWExYTFhIi8+CiAgPHRleHQgeD0iNDAiIHk9IjQ2IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlJTPC90ZXh0Pgo8L3N2Zz4=" alt="Reach Social" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#join">Join</a></li>
+    <li><a href="#in-app">In-App Video</a></li>
+    <li><a href="#outside">Outside Video</a></li>
+    <li><a href="#showcase">Showcase</a></li>
+    <li><a href="#target">Target Collab</a></li>
+    <li><a href="#sample-denied">Sample Denied?</a></li>
+    <li><a href="#post-rate">Post Rate</a></li>
+    <li><a href="#tap">TAP</a></li>
+    <li><a href="#gmv-max">GMV Max</a></li>
+    <li><a href="#samples">Samples</a></li>
+    <li><a href="#violations">Violations</a></li>
+  </ul>
+</nav>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">✦ Creator Resource</div>
+  <div class="hero-logo">
+    <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzQwIDY4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGQ9Ik0xMSwyIEg1MyBRNjMsMiA2MywxMiBWNDQgUTYzLDU0IDUzLDU0IEgyMSBMOCw2NiBMMTQsNTQgSDExIFExLDU0IDEsNDQgVjEyIFExLDIgMTEsMiBaIiBmaWxsPSIjMWExYTFhIi8+CiAgPHRleHQgeD0iMzIiIHk9IjI5IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlJTPC90ZXh0PgogIDx0ZXh0IHg9Ijc4IiB5PSIzNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMxYTFhMWEiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlJlYWNoPC90ZXh0PgogIDx0ZXh0IHg9IjIwNCIgeT0iMzQiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNDAwIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMWExYTFhIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Tb2NpYWw8L3RleHQ+Cjwvc3ZnPg==" alt="Reach Social" />
+  </div>
+  <h1>TikTok Shop <span class="accent">Launchpad</span> for Creators</h1>
+  <p>Everything you need to start selling, earning commissions, and crushing it as a TikTok Shop affiliate. No experience needed.</p>
+  <a href="#join" class="hero-cta">Start Here →</a>
+  <div class="hero-steps">
+    <div class="step-chip"><span class="num">01</span> Join TikTok Shop</div>
+    <div class="step-chip"><span class="num">02</span> In-App Video</div>
+    <div class="step-chip"><span class="num">03</span> Outside Video</div>
+    <div class="step-chip"><span class="num">04</span> Showcase</div>
+    <div class="step-chip"><span class="num">05</span> Target Collab</div>
+    <div class="step-chip"><span class="num">06</span> Sample Denied?</div>
+    <div class="step-chip"><span class="num">07</span> Post Rate</div>
+    <div class="step-chip"><span class="num">08</span> TAP Campaign</div>
+    <div class="step-chip"><span class="num">09</span> GMV Max</div>
+    <div class="step-chip"><span class="num">10</span> Free Samples</div>
+    <div class="step-chip"><span class="num">11</span> Avoid Violations</div>
+  </div>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 01: JOIN ===== -->
+<section class="section" id="join">
+  <div class="section-label">01 — Getting Started</div>
+  <h2>How to Join TikTok Shop</h2>
+  <a href="https://seller-us.tiktok.com/university/knowledge?identity=2&menu=courses&role=creator" target="_blank" class="source-callout">
+    <div class="source-icon">🏫</div>
+    <div class="source-text">
+      <strong>Source: TikTok Shop Academy</strong>
+      <span>Info in this section is sourced from the official TikTok Shop Academy. Tap to explore the full Academy ↗</span>
+    </div>
+  </a>
+  <p>Ready to start earning commissions? Here's everything you need to know to join as an affiliate creator, straight from TikTok's official guidelines.</p>
+  <div class="follower-cards" style="margin-top: 32px;">
+    <div class="follower-card pilot">
+      <div class="badge">🔴 Pilot Program</div>
+      <h3>1,000</h3>
+      <p>Followers to enter the 30-day Creator Pilot Program with limited access. Up to 5 shoppable videos and 3 LIVEs per week. Not eligible for campaigns yet.</p>
+    </div>
+    <div class="follower-card full">
+      <div class="badge">🟢 Full Access</div>
+      <h3>5,000</h3>
+      <p>Followers (or graduating the Pilot Program) unlocks full access to the product marketplace, campaigns, and shoppable LIVEs. No posting limits.</p>
+    </div>
+  </div>
+  <div class="card-grid" style="margin-top: 32px;">
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h4>Age 18+</h4>
+      <p>You must be at least 18 years old and based in the United States.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✅</div>
+      <h4>Clean Account Standing</h4>
+      <p>No prior record of having e-commerce permissions revoked by TikTok Shop, and no high-violation history.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👤</div>
+      <h4>Identity Verification</h4>
+      <p>You'll need to verify your identity after earning your first commission. TikTok accepts a U.S. driver's license, state ID, or passport.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h4>Policy Compliance</h4>
+      <p>You must comply with TikTok's Content Policy, Community Guidelines, and Creator Code of Conduct.</p>
+    </div>
+  </div>
+  <div class="steps-list" style="margin-top: 40px;">
+    <div class="step-item">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <h4>Open TikTok Studio</h4>
+        <p>Go to your TikTok profile and tap <strong>TikTok Studio</strong>.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <h4>Find TikTok Shop for Creator</h4>
+        <p>Under the <strong>Monetization</strong> tab, tap <strong>TikTok Shop for Creator</strong>, then tap <strong>Join Now</strong>.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <h4>Submit Your Application</h4>
+        <p>Complete the application and wait for approval. Check your TikTok inbox or Creator Center notifications for your status.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-number">04</div>
+      <div class="step-content">
+        <h4>Graduate the Pilot Program</h4>
+        <p>If you're under 5k followers, you'll enter the Pilot Program. To graduate: publish 6+ shoppable videos (8 sec+), host 1 LIVE (5 min+), or generate 10 orders. Then pass the probation quiz!</p>
+      </div>
+    </div>
+  </div>
+  <a href="https://www.tiktok.com/t/ZP8b9o8hy/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Join the TikTok Shop Affiliate Program</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 02: IN-APP VIDEO ===== -->
+<section class="section" id="in-app">
+  <div class="section-label">02 — Content Creation</div>
+  <h2>How to Add a Product to a Video Filmed Inside TikTok</h2>
+  <p>When you film directly inside the TikTok app, adding a product link is super seamless. After you've finished recording your video and you're on the editing screen, look for the <strong>Add Link</strong> or <strong>Products</strong> option in the toolbar. From there, search for the product you want to feature, tap it, and it'll attach right to your video.</p>
+  <p>Your viewers will see a little shopping bag icon on your video that takes them directly to the product page to purchase. This is one of the easiest ways to earn commissions, especially for quick demos, get-ready-with-me videos, or reaction content. Make sure the product you pick is relevant to what you're showing on screen so it feels natural!</p>
+  <a href="https://www.tiktok.com/t/ZP8bxjGco/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Add a Product to a Video Filmed Inside TikTok</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 03: OUTSIDE VIDEO ===== -->
+<section class="section" id="outside">
+  <div class="section-label">03 — Content Creation</div>
+  <h2>How to Add a Product to a Video Filmed Outside of TikTok</h2>
+  <p>Love editing in CapCut, Premiere, or your phone's native camera app? No problem. When you upload a pre-recorded video to TikTok, you can still attach product links before you post. Once your video is uploaded and you're on the final posting screen (where you write your caption), look for the <strong>Add Product</strong> option.</p>
+  <p>Search for your product by name or brand in the affiliate marketplace, select it, and it'll show up as a shoppable link on your published video. Always double-check that your product link is attached before you hit post!</p>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 04: SHOWCASE ===== -->
+<section class="section" id="showcase">
+  <div class="section-label">04 — Your Shop</div>
+  <h2>How to Add Items to Your Showcase</h2>
+  <p>Your TikTok Showcase is basically your own little storefront that lives right on your profile. When people visit your page, they can tap into your Showcase to browse all the products you recommend. It's a great way to earn commissions even when you're not actively posting.</p>
+  <p>To add products, go to your profile and tap <strong>Edit Profile</strong>, then find the <strong>Showcase</strong> section. You can search through the affiliate marketplace to find products you love and add them to your display. Try to keep your showcase organized and relevant to your content niche. Shoppers are more likely to browse and buy when everything feels curated and cohesive.</p>
+  <a href="https://www.tiktok.com/t/ZP8b9ESwR/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Add Products to Your Showcase</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<div class="category-banner"><span>✦ Collab Programs</span></div>
+<hr class="section-divider" />
+<!-- ===== SECTION 05: TARGET COLLAB ===== -->
+<section class="section" id="target">
+  <div class="section-label">05 — Collab Programs</div>
+  <h2>What Is a Target Collab?</h2>
+  <p>A Target Collab (also called a Targeted Collaboration) is when a brand specifically invites you to promote their product. Instead of you going out and finding products to pitch on your own, the brand reaches out to you directly through TikTok Shop and says, "Hey, we think you'd be a great fit for this!"</p>
+  <p>Target Collabs often come with better commission rates than the standard open marketplace offers, and sometimes include product samples so you can create genuine, authentic content. When a brand invites you, you'll see the invitation in your TikTok Shop Creator Center. These are really valuable opportunities, so it's worth checking your invitations regularly and accepting the ones that are a good fit for your audience.</p>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 06: JOIN TARGET ===== -->
+<section class="section" id="join-target">
+  <div class="section-label">06 — Collab Programs</div>
+  <h2>How to Join a Target Collab</h2>
+  <p>Joining a Target Collab is simple once you know where to look. Open your TikTok app and navigate to <strong>Creator Center</strong>. Under the <strong>TikTok Shop Toolkit</strong> section, you'll see <strong>Collab Invites</strong>. That's where all your active invitations live.</p>
+  <p>Review the details of each collab, including the commission rate, sample availability, and any content requirements, then tap <strong>Apply</strong> or <strong>Accept</strong>. Some brands approve automatically while others manually review applications. Once you're approved, you can request samples if they're offered and get started creating. Make sure you read any content guidelines the brand includes so your videos meet their requirements!</p>
+  <a href="https://www.tiktok.com/t/ZP8b32vyL/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Join a Target Collab</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 07: SAMPLE DENIED ===== -->
+<section class="section" id="sample-denied">
+  <div class="section-label">07 — Common Questions</div>
+  <h2>I Requested a Sample But It Was Denied (or Expired). Why?</h2>
+  <p>This is one of the most common questions we get, and totally understandable! Here's what's actually happening behind the scenes: Target Collabs are sent out by brands using an automated system, which means a lot of creators can receive the same invite at once. After you request a sample, the brand then has to manually review those requests to decide who gets approved.</p>
+  <p>Brands typically filter sample requests based on specific criteria they've set up in advance. Things like a minimum GMV (how much sales volume you've driven before), minimum post rate, PPS Score (your overall performance score on TikTok Shop), follower count, and sometimes niche or content style. If your request was denied or expired before they reviewed it, it just means you may not have met one or more of their thresholds at this time. It's not personal! The best thing you can do is keep posting, keep driving sales, and apply again in the future as your numbers grow.</p>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 08: POST RATE ===== -->
+<section class="section" id="post-rate">
+  <div class="section-label">08 — Common Questions</div>
+  <h2>What Is Post Rate and How Can I See It?</h2>
+  <p>Post rate is a metric that tracks how often you follow through on free sample commitments by actually posting content. Here's how it works: if a brand sends you 4 free samples and you only post videos featuring 2 of them, your post rate would be 50%.</p>
+  <div class="stat-highlight">
+    <div class="stat-num">85%+</div>
+    <div class="stat-label">
+      <strong>Good Post Rate Threshold</strong>
+      Brands expect you to post on nearly every sample you receive. Below this, brands may deny your sample requests.
+    </div>
+  </div>
+  <p>This matters a lot because post rate is one of the key signals brands use when deciding whether to approve your sample requests. If your post rate is low, it tells them you've received products in the past but didn't follow through with content, which makes them less likely to send you more. The fix is simple: only request samples for products you genuinely plan to post about, and then make sure you actually do it.</p>
+  <p>And here's the thing: <strong>you cannot see your own post rate.</strong> This metric is only visible to brands and agencies on the TikTok Shop seller side. So if your sample requests are getting denied and you're not sure why, a low post rate could be the culprit even if your other numbers look solid. Keep requesting samples intentionally, keep posting, and your rate will improve over time.</p>
+</section>
+<hr class="section-divider" />
+<div class="category-banner"><span>✦ TAP Campaigns</span></div>
+<hr class="section-divider" />
+<!-- ===== SECTION 09: TAP ===== -->
+<section class="section" id="tap">
+  <div class="section-label">09 — TAP Campaigns</div>
+  <h2>What Is a TAP Campaign?</h2>
+  <p>TAP stands for TikTok Affiliate Program. A TAP Campaign is a special promotional campaign that brands run through TikTok Shop to get more creators promoting their products at once. Think of it like a brand saying, "We're running a big push this month, and we want a whole team of creators to help us spread the word."</p>
+  <p>TAP Campaigns often come with exclusive perks: higher commission rates for the duration of the campaign, bonus incentives if you hit certain sales milestones, and sometimes free samples or product gifting. They're time-limited, so when you see one that fits your content, it's worth jumping in right away before spots fill up or the campaign ends.</p>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 10: JOIN TAP ===== -->
+<section class="section" id="join-tap">
+  <div class="section-label">10 — TAP Campaigns</div>
+  <h2>How to Join a TAP Campaign</h2>
+  <p>To find and join TAP Campaigns, head to your TikTok Shop Creator Center and look for the <strong>Campaigns</strong> or <strong>Open Collaboration</strong> section. You'll see a feed of active campaigns you can apply to, along with the commission details and any requirements the brand has set.</p>
+  <p>Browse through, tap on any campaign that interests you, review the terms, and hit <strong>Apply</strong>. Some campaigns are open to all creators, while others have minimum follower counts or engagement requirements. If you're accepted, the boosted commission rate kicks in immediately for any sales you drive during the campaign window. Bookmark campaigns you want to join and set a reminder to check back, since new ones drop regularly!</p>
+  <a href="https://www.tiktok.com/t/ZP8bcntPw/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Join a TAP Campaign</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<div class="category-banner"><span>✦ GMV Max</span></div>
+<hr class="section-divider" />
+<!-- ===== SECTION 11: GMV MAX ===== -->
+<section class="section" id="gmv-max">
+  <div class="section-label">11 — GMV Max</div>
+  <h2>What Is GMV Max and How to Turn On Ad Authorization</h2>
+  <p>GMV Max is TikTok Shop's automated ad system. When a brand activates GMV Max for a product, TikTok's algorithm takes your existing shoppable videos and runs them as paid ads to a much wider audience, way beyond just your followers. The result? More eyeballs on your content, more potential buyers, and more commissions for you without any extra work on your end.</p>
+  <p>For this to work, you need to give the brand permission to use your videos in their ads. This is called <strong>Ad Authorization</strong> (sometimes referred to as Mass Auth). Turning it on is quick, and it's one of the easiest ways to boost your earnings passively. You still earn your full commission on every sale that comes through your video, even if the purchase happened because TikTok showed it as a paid ad to someone who wasn't following you.</p>
+  <div class="gmv-anim-wrap" id="gmv-anim">
+    <div class="gmv-anim-label">✦ How It Works</div>
+    <div class="gmv-flow">
+      <div class="gmv-step">
+        <div class="gmv-icon-box">📱</div>
+        <div class="gmv-step-lbl">You Post a Shoppable Video</div>
+      </div>
+      <div class="gmv-connector">
+        <svg viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7 H22 M18 3 L25 7 L18 11" stroke="#fe2c55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="gmv-step">
+        <div class="gmv-icon-box">⚡</div>
+        <div class="gmv-step-lbl">Brand Activates GMV Max</div>
+      </div>
+      <div class="gmv-connector">
+        <svg viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7 H22 M18 3 L25 7 L18 11" stroke="#fe2c55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="gmv-step">
+        <div class="gmv-icon-box">🎯</div>
+        <div class="gmv-step-lbl">TikTok Runs It as a Paid Ad</div>
+      </div>
+      <div class="gmv-connector">
+        <svg viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7 H22 M18 3 L25 7 L18 11" stroke="#fe2c55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="gmv-step">
+        <div class="gmv-icon-box">👥</div>
+        <div class="gmv-step-lbl">Reaches a Wider Audience</div>
+      </div>
+      <div class="gmv-connector">
+        <svg viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7 H22 M18 3 L25 7 L18 11" stroke="#25f4ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="gmv-step">
+        <div class="gmv-icon-box">💸</div>
+        <div class="gmv-step-lbl">You Earn More Commissions</div>
+      </div>
+    </div>
+  </div>
+  <a href="https://www.tiktok.com/t/ZP8bxhuVp/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Turn On Ad Authorization for GMV Max</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<div class="category-banner"><span>✦ Samples & Compliance</span></div>
+<hr class="section-divider" />
+<!-- ===== SECTION 12: SAMPLES ===== -->
+<section class="section" id="samples">
+  <div class="section-label">12 — Samples</div>
+  <h2>How Do Free Samples Work?</h2>
+  <p>One of the best perks of being a TikTok Shop affiliate is that some brands will send you free product samples to create content with. This means you can make honest, first-hand reviews without spending your own money. Not every product in the marketplace offers samples, but when they do, you'll see a <strong>Request Sample</strong> option on the product listing in your Creator Center.</p>
+  <p>When you request a sample, the brand reviews your profile and decides whether to approve your request. If approved, they'll ship the product directly to you. From there, you're expected to create content featuring the product, though requirements vary by brand. Always be transparent with your audience that you received the product for free and include TikTok's required disclosures. Authenticity is everything on TikTok!</p>
+  <div class="sample-journey" id="sample-journey">
+    <div class="sj-card">
+      <div class="sj-num">Step 01</div>
+      <span class="sj-icon">🔍</span>
+      <h5>Browse the Marketplace</h5>
+      <p>Head to Creator Center and explore products in your niche.</p>
+    </div>
+    <div class="sj-card">
+      <div class="sj-num">Step 02</div>
+      <span class="sj-icon">👆</span>
+      <h5>Tap "Request Sample"</h5>
+      <p>Look for the Request Sample button on a product listing.</p>
+    </div>
+    <div class="sj-card">
+      <div class="sj-num">Step 03</div>
+      <span class="sj-icon">⏳</span>
+      <h5>Brand Reviews Your Profile</h5>
+      <p>The brand checks your content and decides whether to approve.</p>
+    </div>
+    <div class="sj-card">
+      <div class="sj-num">Step 04</div>
+      <span class="sj-icon">✅</span>
+      <h5>You Get Approved!</h5>
+      <p>You'll get a notification once the brand greenlights your request.</p>
+    </div>
+    <div class="sj-card">
+      <div class="sj-num">Step 05</div>
+      <span class="sj-icon">📦</span>
+      <h5>Product Ships to You</h5>
+      <p>The brand sends the product directly to your address.</p>
+    </div>
+    <div class="sj-card">
+      <div class="sj-num">Step 06</div>
+      <span class="sj-icon">🎬</span>
+      <h5>Create Your Content</h5>
+      <p>Film your honest review — and always disclose that it was free!</p>
+    </div>
+  </div>
+  <a href="https://www.tiktok.com/t/ZP8b3Y5y4/" target="_blank" class="video-link">
+    <div class="tiktok-icon">▶</div>
+    <div class="link-meta">
+      <span class="link-title">How to Request Free Samples on TikTok Shop</span>
+      <span class="link-sub">Watch on TikTok ↗</span>
+    </div>
+  </a>
+</section>
+<hr class="section-divider" />
+<!-- ===== SECTION 13: VIOLATIONS ===== -->
+<section class="section" id="violations">
+  <div class="section-label">13 — Stay Safe</div>
+  <h2>TikTok Shop Tips to Avoid Violations</h2>
+  <p>Violations can get your affiliate account suspended, so it's really important to play by TikTok's rules from day one. The good news is that most violations are totally avoidable once you know what to watch out for.</p>
+  <div class="violations-list">
+    <div class="violation-item">
+      <div class="v-icon">🚫</div>
+      <div>
+        <h4>No Fake Claims</h4>
+        <p>Never make exaggerated or false claims about a product. If you can't back it up with your own real experience, don't say it.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">🔔</div>
+      <div>
+        <h4>Always Disclose</h4>
+        <p>You must disclose when you're earning a commission or received free products. Use TikTok's built-in paid partnership label or clearly say it in your caption or video.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">🔎</div>
+      <div>
+        <h4>Only Sell What's Approved</h4>
+        <p>Stick to products that are listed in the TikTok Shop affiliate marketplace. Linking to outside stores in your videos or bio to bypass TikTok Shop is a violation.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">📌</div>
+      <div>
+        <h4>No Off-Platform Redirect</h4>
+        <p>Don't direct your audience to purchase elsewhere (like your Amazon storefront or a brand's direct website) in the same video where you're using a TikTok Shop link.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">🆕</div>
+      <div>
+        <h4>Watch Your Captions</h4>
+        <p>Certain words, especially around health and medical claims, can flag your video for review. If you're promoting supplements or wellness products, keep language general and experience-based.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">📄</div>
+      <div>
+        <h4>Read the Brand Brief</h4>
+        <p>When you join a collab or campaign, brands often provide content guidelines. Read them! Following them protects you from violations and keeps your brand relationship strong.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">📱</div>
+      <div>
+        <h4>Keep Content Original</h4>
+        <p>Don't repost other creators' content or use unlicensed music. Always use TikTok's licensed music library or original audio to avoid copyright strikes.</p>
+      </div>
+    </div>
+    <div class="violation-item">
+      <div class="v-icon">✅</div>
+      <div>
+        <h4>Check Your Creator Center</h4>
+        <p>Visit your Creator Center regularly to monitor your account standing, check for any warnings, and stay on top of updated TikTok Shop policies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTE0LDIgSDY2IFE3OCwyIDc4LDE0IFY1NCBRNzgsNjYgNjYsNjYgSDI2IEwxMCw3OCBMMTYsNjYgSDE0IFEyLDY2IDIsNTQgVjE0IFEyLDIgMTQsMiBaIiBmaWxsPSIjMWExYTFhIi8+CiAgPHRleHQgeD0iNDAiIHk9IjQ2IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIzMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlJTPC90ZXh0Pgo8L3N2Zz4=" alt="Reach Social" />
+  <p>TikTok Shop Launchpad for Creators — Powered by Reach Social</p>
+  <p><a href="https://seller-us.tiktok.com/university/knowledge?identity=2&menu=courses&role=creator" target="_blank">Explore the Full TikTok Shop Academy ↗</a></p>
+  <p class="footer-disclaimer">This guide is for educational purposes. TikTok Shop policies are subject to change. Always check your Creator Center for the most current terms.</p>
+</footer>
+<script>
+(function(){
+  // ---- GMV Max: step-by-step entrance + cycling active highlight ----
+  var gmvWrap = document.getElementById('gmv-anim');
+  if (gmvWrap) {
+    var gmvSteps = gmvWrap.querySelectorAll('.gmv-step');
+    var gmvConns = gmvWrap.querySelectorAll('.gmv-connector');
+    var gmvStarted = false;
+    var gmvObs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting && !gmvStarted) {
+        gmvStarted = true;
+        // Stagger steps + connectors in
+        gmvSteps.forEach(function(s, i){
+          setTimeout(function(){ s.classList.add('gmv-visible'); }, i * 200);
+        });
+        gmvConns.forEach(function(c, i){
+          setTimeout(function(){ c.classList.add('gmv-vis'); }, (i * 2 + 1) * 200);
+        });
+        var totalSteps = gmvSteps.length;
+        var activeIdx = 0;
+        function runCycle() {
+          activeIdx = 0;
+          gmvSteps.forEach(function(s){ s.classList.remove('gmv-active'); });
+          gmvSteps[0].classList.add('gmv-active');
+          var timer = setInterval(function(){
+            activeIdx++;
+            if (activeIdx >= totalSteps) {
+              clearInterval(timer);
+              // All lit up together for 2.5s, then restart
+              gmvSteps.forEach(function(s){ s.classList.add('gmv-active'); });
+              setTimeout(runCycle, 2800);
+            } else {
+              gmvSteps.forEach(function(s){ s.classList.remove('gmv-active'); });
+              gmvSteps[activeIdx].classList.add('gmv-active');
+            }
+          }, 900);
+        }
+        setTimeout(runCycle, totalSteps * 200 + 500);
+      }
+    }, { threshold: 0.25 });
+    gmvObs.observe(gmvWrap);
+  }
+
+  // ---- Samples: staggered card entrance ----
+  var sjContainer = document.getElementById('sample-journey');
+  if (sjContainer) {
+    var sjCards = sjContainer.querySelectorAll('.sj-card');
+    var sjStarted = false;
+    var sjObs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting && !sjStarted) {
+        sjStarted = true;
+        sjCards.forEach(function(card, i){
+          setTimeout(function(){ card.classList.add('sj-visible'); }, i * 150);
+        });
+      }
+    }, { threshold: 0.15 });
+    sjObs.observe(sjContainer);
+  }
+})();
+</script>
+</body>
+</html>
